@@ -4901,6 +4901,12 @@
     <property name="Ignore Transport In Movement" value="true" editable="false">
       <boolean/>
     </property>
+    <!-- Despite its name, this affects all units, on land and at sea. It is false by default, and WW2V3 does not turn it on. If true:
+         1. Sea transports (isSea and transportCapacity) without isCombatTransport only take the hits that are left after all other units are hit. They must have attack 0 and defense 0, or the game does not load.
+         2. Defenseless units are destroyed without a fight. This is checked in every combat round, before the units fire and again after casualties are removed, before the attacker is asked to retreat.
+            A side is defenseless if none of its units has an attack (when attacking) or defense (when defending) above 0, or a supportAttachment. AA attacks do not count as able to fight, nor do submerged units,
+            sea units in a land battle or land units in a sea battle. Technology bonuses to attack and defense count, support from other units and territory effects do not.
+            All units of a defenseless side except infrastructure are destroyed if the other side is not defenseless too. Attackers are spared as long as they have a territory to retreat to or an air unit. -->
     <property name="Transport Casualties Restricted" value="true" editable="false">
       <boolean/>
     </property>
